@@ -1,0 +1,275 @@
+/* ОСНОВНЫЕ НАСТРОЙКИ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #101827;
+  color: white;
+}
+
+.page-wrapper {
+  width: 100%;
+}
+
+/* HEADER */
+
+.header {
+  background-color: #1e293b;
+  padding: 20px 40px;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #3b82f6;
+  font-size: 28px;
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: #3b82f6;
+}
+
+/* HERO */
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 40px;
+}
+
+.hero-media {
+  width: 50%;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.hero-content {
+  width: 50%;
+}
+
+.hero-lead {
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.hero-banner {
+  background-color: #2563eb;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* NEWS */
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 40px;
+}
+
+.news-card {
+  background-color: #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+}
+
+.news-media img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.news-caption {
+  padding: 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.news-caption--blue {
+  background-color: #2563eb;
+}
+
+/* REGISTRATION */
+
+.registration-section {
+  background-color: #101827;
+  padding: 60px 20px;
+}
+
+.registration-container {
+  background-color: #1e293b;
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 35px;
+  border-radius: 15px;
+}
+
+.registration-title {
+  text-align: center;
+  font-size: 30px;
+  color: #3b82f6;
+  margin-bottom: 10px;
+}
+
+.registration-text {
+  text-align: center;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.registration-form label {
+  display: block;
+  color: white;
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.registration-input {
+  width: 100%;
+  padding: 13px;
+  background-color: #334155;
+  border: 1px solid #475569;
+  border-radius: 7px;
+  color: white;
+  font-size: 15px;
+}
+
+.registration-input::placeholder {
+  color: #94a3b8;
+}
+
+.registration-input:focus {
+  outline: 2px solid #3b82f6;
+  border-color: #3b82f6;
+}
+
+.registration-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.registration-button:hover {
+  background-color: #1d4ed8;
+}
+
+#registration-message {
+  text-align: center;
+  margin-top: 15px;
+}
+
+/* FOOTER */
+
+.footer {
+  background-color: #1e293b;
+  padding: 30px 40px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.footer-pawn {
+  color: #3b82f6;
+}
+
+.footer-title {
+  color: #3b82f6;
+  font-weight: bold;
+}
+
+/* ДЛЯ ТЕЛЕФОНОВ */
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .hero-media,
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-media img {
+    height: 250px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .header {
+    padding: 15px 20px;
+  }
+
+  .header-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav {
+    gap: 15px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .registration-container {
+    padding: 25px;
+  }
+}

@@ -1,5 +1,3 @@
-/* ОСНОВНЫЕ НАСТРОЙКИ */
-
 * {
   box-sizing: border-box;
 }
@@ -15,9 +13,6 @@ body {
 .page-wrapper {
   width: 100%;
 }
-
-/* HEADER */
-
 .header {
   background-color: #1e293b;
   padding: 20px 40px;
@@ -50,7 +45,14 @@ body {
   color: #3b82f6;
 }
 
-/* HERO */
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
 
 .hero {
   display: flex;
@@ -87,8 +89,6 @@ body {
   line-height: 1.5;
 }
 
-/* NEWS */
-
 .news-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -124,15 +124,18 @@ body {
   background-color: #2563eb;
 }
 
-/* REGISTRATION */
-
 .registration-section {
   background-color: #101827;
-  padding: 60px 20px;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .registration-container {
   background-color: #1e293b;
+  width: 100%;
   max-width: 450px;
   margin: 0 auto;
   padding: 35px;
@@ -201,8 +204,6 @@ body {
   margin-top: 15px;
 }
 
-/* FOOTER */
-
 .footer {
   background-color: #1e293b;
   padding: 30px 40px;
@@ -228,9 +229,38 @@ body {
   font-weight: bold;
 }
 
-/* ДЛЯ ТЕЛЕФОНОВ */
-
 @media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+  }
+
+  .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 10;
+  }
+
+  .nav.active {
+    display: flex;
+  }
+
   .hero {
     flex-direction: column;
     padding: 20px;
@@ -246,21 +276,25 @@ body {
   }
 
   .news-grid {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    overflow-x: auto;
+    gap: 15px;
     padding: 20px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .header {
-    padding: 15px 20px;
+  .news-card {
+    scroll-snap-align: center;
+    min-width: 0;
   }
 
-  .header-container {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .nav {
-    gap: 15px;
+  .news-grid::-webkit-scrollbar {
+    display: none;
   }
 
   .footer-container {
@@ -271,5 +305,27 @@ body {
 
   .registration-container {
     padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 23px;
+  }
+
+  .hero-lead {
+    font-size: 18px;
+  }
+
+  .hero-banner {
+    font-size: 16px;
+  }
+
+  .news-grid {
+    grid-auto-columns: 92%;
+  }
+
+  .news-media img {
+    height: 190px;
   }
 }
